@@ -8,6 +8,8 @@
     <string>QuietBar</string>
     <key>CFBundleExecutable</key>
     <string>QuietBar</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>com.massalinux.quietbar</string>
     <key>CFBundleInfoDictionaryVersion</key>

@@ -56,6 +56,9 @@ echo "==> Compiling Swift sources..."
     -o "$MACOS_DIR/QuietBar"
 
 cp "$ROOT_DIR/Resources/Info.plist" "$CONTENTS/Info.plist"
+if [[ -f "$ROOT_DIR/Resources/AppIcon.icns" ]]; then
+    cp "$ROOT_DIR/Resources/AppIcon.icns" "$RESOURCES_DIR/AppIcon.icns"
+fi
 for lproj in "$ROOT_DIR"/Resources/*.lproj; do
     if [[ -d "$lproj" ]]; then
         cp -R "$lproj" "$RESOURCES_DIR/"

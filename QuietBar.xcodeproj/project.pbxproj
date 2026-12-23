@@ -13,6 +13,7 @@
 		AA0000040000000000000001 /* SystemBridge.c in Sources */ = {isa = PBXBuildFile; fileRef = BB0000040000000000000001 /* SystemBridge.c */; };
 		AA0000050000000000000001 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000080000000000000001 /* L10n.swift */; };
 		AA0000060000000000000001 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = BB0000100000000000000001 /* Localizable.strings */; };
+		AA0000070000000000000001 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = BB0000090000000000000001 /* AppIcon.icns */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +25,7 @@
 		BB0000060000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BB0000070000000000000001 /* QuietBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuietBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB0000080000000000000001 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		BB0000090000000000000001 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		BB0000110000000000000001 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		BB0000120000000000000001 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
 		BB0000130000000000000001 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -68,6 +70,7 @@
 			isa = PBXGroup;
 			children = (
 				BB0000060000000000000001 /* Info.plist */,
+				BB0000090000000000000001 /* AppIcon.icns */,
 				BB0000100000000000000001 /* Localizable.strings */,
 			);
 			path = Resources;
@@ -144,6 +147,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA0000060000000000000001 /* Localizable.strings in Resources */,
+				AA0000070000000000000001 /* AppIcon.icns in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
