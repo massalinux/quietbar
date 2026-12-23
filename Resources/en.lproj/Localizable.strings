@@ -1,0 +1,48 @@
+"action.reapply.help" = "Reapply now";
+
+"clients.none" = "No active apps detected";
+"clients.summary.one" = "1 app: %@";
+"clients.summary.many" = "%d apps: %@";
+
+"feature.protectionOverride.title" = "Protection Override";
+"feature.nowPlaying.title" = "Now Playing";
+"feature.nowPlaying.subtitle" = "Media pill / Live Activity in the menu bar";
+
+"badge.needsPermission" = "Permission needed";
+"badge.hidden" = "Hidden";
+"badge.active" = "Active";
+
+"permissions.header" = "One-time permissions (no Full Disk Access)";
+"permissions.universalAccess.title" = "Live Activity (Universal Access)";
+"permissions.controlCenter.title" = "Fallback icon (Control Center)";
+"permissions.liveActivities.title" = "Now Playing (Live Activities)";
+"permissions.allowButton" = "Allow…";
+
+"footer.launchAtLogin" = "Launch at login";
+"footer.restore" = "Restore";
+"footer.restore.help" = "Restore both items to macOS defaults";
+"footer.quit" = "Quit";
+
+"status.universalAccessGranted" = "Live Activities permission granted.";
+"status.controlCenterGranted" = "Control Center permission granted.";
+"status.nowPlayingGranted" = "Now Playing permission granted.";
+"status.writeDeniedFormat" = "macOS did not grant write access to %@. Check Privacy & Security.";
+"status.accessDeniedFormat" = "macOS did not grant access to %@. Check Privacy & Security.";
+"status.reapplied" = "Settings reapplied.";
+"status.launchAtLoginFailedFormat" = "Launch at login failed: %@";
+"status.restoredDefaults" = "Original macOS settings restored.";
+
+"panel.copyPath" = "Copy Path";
+"panel.copyHint" = "Tip: click “Copy Path”, then press ⇧⌘G, ⌘V, and Return.";
+"panel.copiedHint" = "Path copied! Press ⇧⌘G, paste with ⌘V, and press Return.";
+"panel.prompt" = "Allow Access";
+"panel.validate.folderFormat" = "Select the exact folder “%@”.";
+"panel.validate.fileFormat" = "Select the exact file “%@”.";
+"panel.validate.recoveryFormat" = "Required path: %@";
+
+"panel.universalAccess.title" = "Allow access to com.apple.universalaccess.plist";
+"panel.universalAccess.message" = "Select “com.apple.universalaccess.plist” to hide the Protection Override pill.";
+"panel.controlCenter.title" = "Allow access to Control Center Preferences";
+"panel.controlCenter.message" = "Select the “Preferences” folder inside group.com.apple.controlcenter to hide the fallback menu bar icon.";
+"panel.liveActivities.title" = "Allow access to com.apple.liveactivitiesd.plist";
+"panel.liveActivities.message" = "Select “com.apple.liveactivitiesd.plist” to manage the Now Playing pill.";

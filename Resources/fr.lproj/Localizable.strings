@@ -1,0 +1,48 @@
+"action.reapply.help" = "Réappliquer maintenant";
+
+"clients.none" = "Aucune app active détectée";
+"clients.summary.one" = "1 app : %@";
+"clients.summary.many" = "%d apps : %@";
+
+"feature.protectionOverride.title" = "Protection Override";
+"feature.nowPlaying.title" = "Now Playing";
+"feature.nowPlaying.subtitle" = "Pastille média / Live Activity dans la barre des menus";
+
+"badge.needsPermission" = "Autorisation requise";
+"badge.hidden" = "Masqué";
+"badge.active" = "Actif";
+
+"permissions.header" = "Autorisations ponctuelles (sans accès complet au disque)";
+"permissions.universalAccess.title" = "Live Activity (Universal Access)";
+"permissions.controlCenter.title" = "Icône de secours (Control Center)";
+"permissions.liveActivities.title" = "Now Playing (Live Activities)";
+"permissions.allowButton" = "Autoriser…";
+
+"footer.launchAtLogin" = "Ouvrir à la connexion";
+"footer.restore" = "Restaurer";
+"footer.restore.help" = "Rétablir les deux éléments aux réglages par défaut de macOS";
+"footer.quit" = "Quitter";
+
+"status.universalAccessGranted" = "Autorisation Live Activities accordée.";
+"status.controlCenterGranted" = "Autorisation Control Center accordée.";
+"status.nowPlayingGranted" = "Autorisation Now Playing accordée.";
+"status.writeDeniedFormat" = "macOS n'a pas accordé l'accès en écriture à %@. Vérifiez Confidentialité et sécurité.";
+"status.accessDeniedFormat" = "macOS n'a pas accordé l'accès à %@. Vérifiez Confidentialité et sécurité.";
+"status.reapplied" = "Réglages réappliqués.";
+"status.launchAtLoginFailedFormat" = "Échec de l'ouverture à la connexion : %@";
+"status.restoredDefaults" = "Réglages d'origine de macOS restaurés.";
+
+"panel.copyPath" = "Copier le chemin";
+"panel.copyHint" = "Astuce : cliquez sur « Copier le chemin », puis appuyez sur ⇧⌘G, ⌘V et Entrée.";
+"panel.copiedHint" = "Chemin copié ! Appuyez sur ⇧⌘G, collez avec ⌘V et validez avec Entrée.";
+"panel.prompt" = "Autoriser l'accès";
+"panel.validate.folderFormat" = "Sélectionnez exactement le dossier « %@ ».";
+"panel.validate.fileFormat" = "Sélectionnez exactement le fichier « %@ ».";
+"panel.validate.recoveryFormat" = "Chemin requis : %@";
+
+"panel.universalAccess.title" = "Autoriser l'accès à com.apple.universalaccess.plist";
+"panel.universalAccess.message" = "Sélectionnez « com.apple.universalaccess.plist » pour masquer la pastille Protection Override.";
+"panel.controlCenter.title" = "Autoriser l'accès à Control Center Preferences";
+"panel.controlCenter.message" = "Sélectionnez le dossier « Preferences » dans group.com.apple.controlcenter pour masquer l'icône de secours dans la barre des menus.";
+"panel.liveActivities.title" = "Autoriser l'accès à com.apple.liveactivitiesd.plist";
+"panel.liveActivities.message" = "Sélectionnez « com.apple.liveactivitiesd.plist » pour gérer la pastille Now Playing.";

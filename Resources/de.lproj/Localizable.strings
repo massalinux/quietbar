@@ -1,0 +1,48 @@
+"action.reapply.help" = "Jetzt erneut anwenden";
+
+"clients.none" = "Keine aktiven Apps erkannt";
+"clients.summary.one" = "1 App: %@";
+"clients.summary.many" = "%d Apps: %@";
+
+"feature.protectionOverride.title" = "Protection Override";
+"feature.nowPlaying.title" = "Now Playing";
+"feature.nowPlaying.subtitle" = "Medien-Anzeige / Live Activity in der Menüleiste";
+
+"badge.needsPermission" = "Freigabe nötig";
+"badge.hidden" = "Ausgeblendet";
+"badge.active" = "Aktiv";
+
+"permissions.header" = "Einmalige Freigaben (kein Festplattenvollzugriff)";
+"permissions.universalAccess.title" = "Live Activity (Universal Access)";
+"permissions.controlCenter.title" = "Fallback-Symbol (Control Center)";
+"permissions.liveActivities.title" = "Now Playing (Live Activities)";
+"permissions.allowButton" = "Erlauben…";
+
+"footer.launchAtLogin" = "Bei Anmeldung starten";
+"footer.restore" = "Wiederherstellen";
+"footer.restore.help" = "Beide Elemente auf macOS-Standard zurücksetzen";
+"footer.quit" = "Beenden";
+
+"status.universalAccessGranted" = "Freigabe für Live Activities erteilt.";
+"status.controlCenterGranted" = "Freigabe für Control Center erteilt.";
+"status.nowPlayingGranted" = "Freigabe für Now Playing erteilt.";
+"status.writeDeniedFormat" = "macOS hat keinen Schreibzugriff auf %@ gewährt. Prüfe Datenschutz & Sicherheit.";
+"status.accessDeniedFormat" = "macOS hat keinen Zugriff auf %@ gewährt. Prüfe Datenschutz & Sicherheit.";
+"status.reapplied" = "Einstellungen erneut angewendet.";
+"status.launchAtLoginFailedFormat" = "Start bei Anmeldung fehlgeschlagen: %@";
+"status.restoredDefaults" = "Ursprüngliche macOS-Einstellungen wiederhergestellt.";
+
+"panel.copyPath" = "Pfad kopieren";
+"panel.copyHint" = "Tipp: Klicke auf „Pfad kopieren“, drücke dann ⇧⌘G, ⌘V und Eingabe.";
+"panel.copiedHint" = "Pfad kopiert! Drücke ⇧⌘G, füge mit ⌘V ein und bestätige mit Eingabe.";
+"panel.prompt" = "Zugriff erlauben";
+"panel.validate.folderFormat" = "Wähle genau den Ordner „%@“ aus.";
+"panel.validate.fileFormat" = "Wähle genau die Datei „%@“ aus.";
+"panel.validate.recoveryFormat" = "Erforderlicher Pfad: %@";
+
+"panel.universalAccess.title" = "Zugriff auf com.apple.universalaccess.plist erlauben";
+"panel.universalAccess.message" = "Wähle „com.apple.universalaccess.plist“ aus, um die Protection-Override-Anzeige auszublenden.";
+"panel.controlCenter.title" = "Zugriff auf Control Center Preferences erlauben";
+"panel.controlCenter.message" = "Wähle den Ordner „Preferences“ in group.com.apple.controlcenter aus, um das Fallback-Symbol auszublenden.";
+"panel.liveActivities.title" = "Zugriff auf com.apple.liveactivitiesd.plist erlauben";
+"panel.liveActivities.message" = "Wähle „com.apple.liveactivitiesd.plist“ aus, um die Now-Playing-Anzeige zu verwalten.";

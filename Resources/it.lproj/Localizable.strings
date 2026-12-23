@@ -1,0 +1,48 @@
+"action.reapply.help" = "Riapplica subito";
+
+"clients.none" = "Nessuna app attiva rilevata";
+"clients.summary.one" = "1 app: %@";
+"clients.summary.many" = "%d app: %@";
+
+"feature.protectionOverride.title" = "Protection Override";
+"feature.nowPlaying.title" = "Now Playing";
+"feature.nowPlaying.subtitle" = "Pillola media / Live Activity nella menu bar";
+
+"badge.needsPermission" = "Serve permesso";
+"badge.hidden" = "Nascosto";
+"badge.active" = "Attivo";
+
+"permissions.header" = "Permessi una tantum (no Full Disk Access)";
+"permissions.universalAccess.title" = "Live Activity (Universal Access)";
+"permissions.controlCenter.title" = "Icona fallback (Control Center)";
+"permissions.liveActivities.title" = "Now Playing (Live Activities)";
+"permissions.allowButton" = "Consenti…";
+
+"footer.launchAtLogin" = "Avvia al login";
+"footer.restore" = "Ripristina";
+"footer.restore.help" = "Ripristina entrambi gli elementi ai valori predefiniti di macOS";
+"footer.quit" = "Esci";
+
+"status.universalAccessGranted" = "Permesso Live Activities concesso.";
+"status.controlCenterGranted" = "Permesso Control Center concesso.";
+"status.nowPlayingGranted" = "Permesso Now Playing concesso.";
+"status.writeDeniedFormat" = "macOS non ha concesso la scrittura su %@. Verifica Privacy e sicurezza.";
+"status.accessDeniedFormat" = "macOS non ha concesso l'accesso a %@. Verifica Privacy e sicurezza.";
+"status.reapplied" = "Impostazioni riapplicate.";
+"status.launchAtLoginFailedFormat" = "Avvio al login non riuscito: %@";
+"status.restoredDefaults" = "Impostazioni originali di macOS ripristinate.";
+
+"panel.copyPath" = "Copia percorso";
+"panel.copyHint" = "Suggerimento: clicca «Copia percorso», poi premi ⇧⌘G, ⌘V e Invio.";
+"panel.copiedHint" = "Percorso copiato! Premi ⇧⌘G, incolla con ⌘V e premi Invio.";
+"panel.prompt" = "Consenti accesso";
+"panel.validate.folderFormat" = "Seleziona esattamente la cartella «%@».";
+"panel.validate.fileFormat" = "Seleziona esattamente il file «%@».";
+"panel.validate.recoveryFormat" = "Percorso richiesto: %@";
+
+"panel.universalAccess.title" = "Consenti accesso a com.apple.universalaccess.plist";
+"panel.universalAccess.message" = "Seleziona «com.apple.universalaccess.plist» per nascondere la pillola Protection Override.";
+"panel.controlCenter.title" = "Consenti accesso a Control Center Preferences";
+"panel.controlCenter.message" = "Seleziona la cartella «Preferences» dentro group.com.apple.controlcenter per nascondere l'icona di fallback nella menu bar.";
+"panel.liveActivities.title" = "Consenti accesso a com.apple.liveactivitiesd.plist";
+"panel.liveActivities.message" = "Seleziona «com.apple.liveactivitiesd.plist» per gestire la pillola Now Playing.";

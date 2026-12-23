@@ -1,0 +1,6 @@
+build/
+.DS_Store
+HANDOFF.md
+*.xcuserstate
+QuietBar.xcodeproj/xcuserdata/
+QuietBar.xcodeproj/project.xcworkspace/xcuserdata/
