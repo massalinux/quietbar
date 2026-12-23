@@ -28,14 +28,16 @@ ZIP_PATH="$BUILD_DIR/QuietBar-${VERSION}-universal.zip"
 DMG_PATH="$BUILD_DIR/QuietBar-${VERSION}-universal.dmg"
 
 SKIP_NOTARIZE=0
+AD_HOC=0
 PUBLISH_GH=0
 for arg in "$@"; do
     case "$arg" in
         --skip-notarize) SKIP_NOTARIZE=1 ;;
+        --ad-hoc) AD_HOC=1; SKIP_NOTARIZE=1 ;;
         --publish) PUBLISH_GH=1 ;;
         *)
             echo "Unknown option: $arg" >&2
-            echo "Usage: ./release.sh [--skip-notarize] [--publish]" >&2
+            echo "Usage: ./release.sh [--ad-hoc] [--skip-notarize] [--publish]" >&2
             exit 1
             ;;
     esac
@@ -96,26 +98,34 @@ for lproj in "$ROOT_DIR"/Resources/*.lproj; do
 done
 
 SIGN_IDENTITY="${SIGN_IDENTITY:-}"
+if [[ "$AD_HOC" -eq 1 ]]; then
+    SIGN_IDENTITY="-"
+fi
 if [[ -z "$SIGN_IDENTITY" ]]; then
     SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/Developer ID Application:/ {print $2; exit}' || true)"
 fi
 if [[ -z "$SIGN_IDENTITY" && "$SKIP_NOTARIZE" -eq 1 ]]; then
-    SIGN_IDENTITY="$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/Apple Development:/ {print $2; exit}' || true)"
+    SIGN_IDENTITY="-"
 fi
 if [[ -z "$SIGN_IDENTITY" ]]; then
     echo "ERROR: No 'Developer ID Application' certificate found in keychain." >&2
-    echo "Create one in Xcode -> Settings -> Accounts -> Manage Certificates -> + -> Developer ID Application." >&2
+    echo "Create one in Xcode -> Settings -> Accounts -> Manage Certificates -> + -> Developer ID Application, or pass --ad-hoc." >&2
     exit 1
 fi
 
-echo "==> Signing QuietBar.app (Hardened Runtime) with: $SIGN_IDENTITY"
-codesign \
-    --force \
-    --deep \
-    --options runtime \
-    --timestamp \
-    --sign "$SIGN_IDENTITY" \
-    "$APP_BUNDLE"
+if [[ "$SIGN_IDENTITY" == "-" ]]; then
+    echo "==> Signing QuietBar.app (ad-hoc)..."
+    codesign --force --deep --sign - "$APP_BUNDLE"
+else
+    echo "==> Signing QuietBar.app (Hardened Runtime) with: $SIGN_IDENTITY"
+    codesign \
+        --force \
+        --deep \
+        --options runtime \
+        --timestamp \
+        --sign "$SIGN_IDENTITY" \
+        "$APP_BUNDLE"
+fi
 
 codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
 
@@ -161,8 +171,38 @@ ls -lh "$ZIP_PATH" "$DMG_PATH"
 
 if [[ "$PUBLISH_GH" -eq 1 ]]; then
     TAG="v${VERSION}"
+    DMG_SHA="$(shasum -a 256 "$DMG_PATH" | awk '{print $1}')"
+    ZIP_SHA="$(shasum -a 256 "$ZIP_PATH" | awk '{print $1}')"
+    if [[ "$SIGN_IDENTITY" == "-" ]]; then
+        NOTES="$(cat <<EOF
+Universal macOS build (Apple Silicon & Intel), ad-hoc signed, with native UI in English, Italian, Spanish, French, and German.
+
+### First-launch note (ad-hoc signed)
+Because this build is not notarized with an Apple Developer ID certificate, macOS Gatekeeper will block the first launch after downloading. Drag **QuietBar.app** into \`/Applications\` and run once:
+
+\`\`\`bash
+xattr -dr com.apple.quarantine /Applications/QuietBar.app
+\`\`\`
+
+Or allow it in **System Settings → Privacy & Security → Open Anyway**.
+
+### SHA-256 Checksums
+- \`$(basename "$DMG_PATH")\`: \`${DMG_SHA}\`
+- \`$(basename "$ZIP_PATH")\`: \`${ZIP_SHA}\`
+EOF
+)"
+    else
+        NOTES="$(cat <<EOF
+Universal macOS build (Apple Silicon & Intel), signed and notarized with Apple Hardened Runtime.
+
+### SHA-256 Checksums
+- \`$(basename "$DMG_PATH")\`: \`${DMG_SHA}\`
+- \`$(basename "$ZIP_PATH")\`: \`${ZIP_SHA}\`
+EOF
+)"
+    fi
     echo "==> Publishing GitHub Release $TAG..."
     gh release create "$TAG" "$DMG_PATH" "$ZIP_PATH" \
         --title "QuietBar ${TAG}" \
-        --notes "Universal macOS build (Apple Silicon & Intel), signed and notarized with Apple Hardened Runtime."
+        --notes "$NOTES"
 fi
