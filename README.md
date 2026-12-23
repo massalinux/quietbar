@@ -2,10 +2,20 @@
 
 A minimal, native macOS menu bar utility that hides two noisy indicators introduced in recent macOS releases:
 
-1. **Protection Override** — hides both the `com.apple.accessibility.AXVisualSupportAgent` Live Activity pill for active Accessibility clients and the fallback icon macOS leaves in the menu bar.
+1. **Protection Override** — hides both the `com.apple.accessibility.AXVisualSupportAgent` Live Activity pill for active Accessibility clients and the static fallback icon macOS leaves behind in the menu bar.
 2. **Now Playing** — hides the `com.apple.MediaRemoteUIService` Live Activity pill managed by `com.apple.liveactivitiesd`.
 
+![Before and After macOS Menu Bar showing the elements QuietBar hides](docs/hidden-elements.png)
+
 QuietBar runs as a menu-bar-only accessory app (`LSUIElement = true`) with no Dock icon and supports **English, Italian, Spanish, French, and German** (automatically following your macOS system language).
+
+## Interface
+
+Click the eye icon in the top-right menu bar to toggle either indicator, grant the one-time scoped permissions, enable launch at login, or restore macOS defaults at any time.
+
+<p align="center">
+  <img src="docs/popover-preview.png" alt="QuietBar menu bar popover" width="440" />
+</p>
 
 ## How it works (no SIP changes, no Full Disk Access, no `sudo`)
 
