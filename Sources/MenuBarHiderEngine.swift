@@ -142,6 +142,7 @@ final class MenuBarHiderEngine: ObservableObject {
     private var isScreenLocked = false
     private var controlCenterSelfWriteUntil: Date = .distantPast
     private var pendingFlipWorkItem: DispatchWorkItem?
+    private var pendingDelayedFlipWorkItem: DispatchWorkItem?
     private var debounceSweepWorkItem: DispatchWorkItem?
     private var debounceControlCenterWorkItem: DispatchWorkItem?
     private var periodicTimer: DispatchSourceTimer?
@@ -179,7 +180,7 @@ final class MenuBarHiderEngine: ObservableObject {
             applyNowPlayingSetting(forceRestartDaemon: !nowPlayingHiddenInSystem)
         }
         if hideProtectionOverride && (hasUniversalAccessWrite || hasControlCenterAccess) {
-            applyProtectionOverrideSetting(forceFlip: false)
+            applyProtectionOverrideSetting(forceFlip: true)
         }
     }
 
@@ -188,6 +189,7 @@ final class MenuBarHiderEngine: ObservableObject {
         isStarted = false
 
         pendingFlipWorkItem?.cancel()
+        pendingDelayedFlipWorkItem?.cancel()
         debounceSweepWorkItem?.cancel()
         debounceControlCenterWorkItem?.cancel()
 
@@ -319,6 +321,7 @@ final class MenuBarHiderEngine: ObservableObject {
         // 3. Remove our Control Center trackedApplications disallow entry
         if permissions.canAccessControlCenter() {
             pendingFlipWorkItem?.cancel()
+            pendingDelayedFlipWorkItem?.cancel()
             _ = mutateControlCenterTrackedApp(bundleID: Constants.axVisualSupportBundleID, operation: .removeIfDisallowed)
         }
 
@@ -346,14 +349,20 @@ final class MenuBarHiderEngine: ObservableObject {
     private func applyProtectionOverrideSetting(forceFlip: Bool) {
         refreshState()
         if hideProtectionOverride {
+            var hidNewClients = false
             if hasUniversalAccessWrite {
-                hideAllDetectedOverrideLiveActivities()
+                hidNewClients = hideAllDetectedOverrideLiveActivities()
             }
             if hasControlCenterAccess {
                 enforceControlCenterFallbackHidden(forceFlip: forceFlip)
+                if hidNewClients {
+                    // AXVisualSupportAgent may create/re-show its fallback icon shortly after a Live Activity is hidden.
+                    scheduleDelayedControlCenterFlip(delay: 0.8)
+                }
             }
         } else {
             pendingFlipWorkItem?.cancel()
+            pendingDelayedFlipWorkItem?.cancel()
             if hasUniversalAccessWrite {
                 let toRestore = Set(managedHiddenClients()).union(detectedOverrideClients.map(\.id))
                 for id in toRestore {
@@ -368,15 +377,29 @@ final class MenuBarHiderEngine: ObservableObject {
         refreshState()
     }
 
-    private func hideAllDetectedOverrideLiveActivities() {
+    @discardableResult
+    private func hideAllDetectedOverrideLiveActivities() -> Bool {
         let clients = readDetectedOverrideClients()
         var managed = Set(managedHiddenClients())
+        var hidAny = false
         for client in clients where !client.isHidden {
             if LibAccessibilityBridge.shared.setClientHidden(client.id, hidden: true) {
                 managed.insert(client.id)
+                hidAny = true
             }
         }
         saveManagedHiddenClients(Array(managed))
+        return hidAny
+    }
+
+    private func scheduleDelayedControlCenterFlip(delay: TimeInterval) {
+        pendingDelayedFlipWorkItem?.cancel()
+        let item = DispatchWorkItem { [weak self] in
+            guard let self, !self.isScreenLocked, self.hideProtectionOverride, self.permissions.canAccessControlCenter() else { return }
+            self.enforceControlCenterFallbackHidden(forceFlip: true)
+        }
+        pendingDelayedFlipWorkItem = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: item)
     }
 
     private func enforceControlCenterFallbackHidden(forceFlip: Bool) {
@@ -692,9 +715,17 @@ final class MenuBarHiderEngine: ObservableObject {
         // 2. App launches & wake from sleep
         let wsNC = NSWorkspace.shared.notificationCenter
         workspaceObservers.append(
-            wsNC.addObserver(forName: NSWorkspace.didLaunchApplicationNotification, object: nil, queue: .main) { [weak self] _ in
+            wsNC.addObserver(forName: NSWorkspace.didLaunchApplicationNotification, object: nil, queue: .main) { [weak self] notification in
+                let launchedBundleID = (notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier
                 Task { @MainActor in
-                    self?.scheduleSweep(delay: 1.0)
+                    guard let self else { return }
+                    if launchedBundleID == Constants.axVisualSupportBundleID,
+                       self.hideProtectionOverride,
+                       self.permissions.canAccessControlCenter() {
+                        self.scheduleDelayedControlCenterFlip(delay: 1.0)
+                    } else {
+                        self.scheduleSweep(delay: 1.0)
+                    }
                 }
             }
         )
@@ -816,11 +847,18 @@ final class MenuBarHiderEngine: ObservableObject {
     private func performLightweightMaintenance() {
         refreshState()
         if hideProtectionOverride {
+            var hidNewClients = false
             if hasUniversalAccessWrite && detectedOverrideClients.contains(where: { !$0.isHidden }) {
-                hideAllDetectedOverrideLiveActivities()
+                hidNewClients = hideAllDetectedOverrideLiveActivities()
             }
-            if hasControlCenterAccess && !isAXVisualSupportDisallowedInControlCenter() {
-                enforceControlCenterFallbackHidden(forceFlip: false)
+            if hasControlCenterAccess {
+                if !isAXVisualSupportDisallowedInControlCenter() {
+                    enforceControlCenterFallbackHidden(forceFlip: false)
+                } else if hidNewClients {
+                    // Hiding a newly detected client's Live Activity can cause AXVisualSupportAgent
+                    // to re-display the fallback status item until MenuBarAgent sees a fresh true -> false edge.
+                    scheduleDelayedControlCenterFlip(delay: 0.8)
+                }
             }
         }
         if hideNowPlaying && hasLiveActivitiesWrite && !nowPlayingHiddenInSystem {
