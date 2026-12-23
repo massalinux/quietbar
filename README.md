@@ -1,28 +1,21 @@
 # QuietBar
 
-A minimal, native macOS menu bar utility that hides two noisy indicators introduced in recent macOS releases:
+A tiny, native macOS menu bar app that clears away two distracting indicators macOS adds to your menu bar:
 
-1. **Protection Override** — hides both the `com.apple.accessibility.AXVisualSupportAgent` Live Activity pill for active Accessibility clients and the static fallback icon macOS leaves behind in the menu bar.
-2. **Now Playing** — hides the `com.apple.MediaRemoteUIService` Live Activity pill managed by `com.apple.liveactivitiesd`.
+1. **Protection Override** — the blue pill (with stacked app icons and a counter) that appears whenever apps like window managers, launchers, or shortcut utilities use Accessibility permissions, plus the extra fallback icon macOS leaves behind when you dismiss it.
+2. **Now Playing** — the floating media pill (with album art and waveform) that pops up whenever audio or video is playing.
 
 ![Before and After macOS Menu Bar showing the elements QuietBar hides](docs/hidden-elements.png)
 
-QuietBar runs as a menu-bar-only accessory app (`LSUIElement = true`) with no Dock icon and supports **English, Italian, Spanish, French, and German** (automatically following your macOS system language).
+QuietBar stays out of your way: it lives quietly in the top-right menu bar with no Dock icon, requires no System Integrity Protection changes, no Full Disk Access, and no `sudo`, and automatically speaks **English, Italian, Spanish, French, and German** based on your macOS language.
 
 ## Interface
 
-Click the eye icon in the top-right menu bar to toggle either indicator, grant the one-time scoped permissions, enable launch at login, or restore macOS defaults at any time.
+Click the eye icon in the top-right menu bar to toggle either indicator, grant the one-time permissions, enable launch at login, or restore macOS defaults at any time.
 
 <p align="center">
   <img src="docs/popover-preview.png" alt="QuietBar menu bar popover" width="440" />
 </p>
-
-## How it works (no SIP changes, no Full Disk Access, no `sudo`)
-
-- **Now Playing**: updates `AppAuthorizationRecords["com.apple.MediaRemoteUIService"]` in `com.apple.liveactivitiesd` and restarts `liveactivitiesd` (automatically relaunched by `launchd`). Works out of the box without extra permissions.
-- **Protection Override (Live Activity)**: uses the native `/usr/lib/libAccessibility.dylib` API (`_AXAPIUsageSetLiveActivityHiddenForClient` on `com.apple.universalaccess.plist`) with scoped access to that single file via `NSOpenPanel`.
-- **Protection Override (fallback icon)**: sets `isAllowed = false` for `com.apple.accessibility.AXVisualSupportAgent` inside `trackedApplications` in `~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences/group.com.apple.controlcenter.plist` with scoped access to the Control Center `Preferences` folder.
-- **Event-driven watchdog**: listens for new event taps, app launches, sleep/wake/unlock events, and changes to Control Center preferences to re-apply settings if macOS resets them.
 
 ## Build & Install
 
@@ -43,6 +36,15 @@ Open `QuietBar.xcodeproj`, select your signing team (or *Sign to Run Locally*), 
 ## Restore macOS Defaults
 
 Click the QuietBar icon in the top-right menu bar and select **Restore** to revert both indicators back to macOS defaults.
+
+## How it works
+
+QuietBar runs as a menu-bar-only accessory app (`LSUIElement = true`) using native macOS preferences and system hooks — no SIP changes, no Full Disk Access, and no `sudo`:
+
+- **Now Playing**: updates `AppAuthorizationRecords["com.apple.MediaRemoteUIService"]` in `com.apple.liveactivitiesd` and restarts `liveactivitiesd` (which `launchd` automatically relaunches). Works out of the box without extra permissions.
+- **Protection Override (Live Activity)**: calls `/usr/lib/libAccessibility.dylib` (`_AXAPIUsageSetLiveActivityHiddenForClient` on `com.apple.universalaccess.plist`) with scoped access to that single file via `NSOpenPanel`.
+- **Protection Override (fallback icon)**: sets `isAllowed = false` for `com.apple.accessibility.AXVisualSupportAgent` inside `trackedApplications` in `~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences/group.com.apple.controlcenter.plist` with scoped access to the Control Center `Preferences` folder.
+- **Event-driven watchdog**: listens for new event taps, app launches, sleep/wake/unlock events, and changes to Control Center preferences to re-apply settings if macOS resets them.
 
 ## License
 
