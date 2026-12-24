@@ -144,6 +144,7 @@ final class MenuBarHiderEngine: ObservableObject {
     private var controlCenterSelfWriteUntil: Date = .distantPast
     private var pendingFlipWorkItem: DispatchWorkItem?
     private var pendingDelayedFlipWorkItem: DispatchWorkItem?
+    private var wakeRecoveryWorkItem: DispatchWorkItem?
     private var debounceSweepWorkItem: DispatchWorkItem?
     private var debounceControlCenterWorkItem: DispatchWorkItem?
     private var periodicTimer: DispatchSourceTimer?
@@ -193,6 +194,7 @@ final class MenuBarHiderEngine: ObservableObject {
 
         pendingFlipWorkItem?.cancel()
         pendingDelayedFlipWorkItem?.cancel()
+        wakeRecoveryWorkItem?.cancel()
         debounceSweepWorkItem?.cancel()
         debounceControlCenterWorkItem?.cancel()
 
@@ -784,6 +786,14 @@ final class MenuBarHiderEngine: ObservableObject {
             }
         )
 
+        workspaceObservers.append(
+            wsNC.addObserver(forName: NSWorkspace.screensDidWakeNotification, object: nil, queue: .main) { [weak self] _ in
+                Task { @MainActor in
+                    self?.scheduleWakeRecovery()
+                }
+            }
+        )
+
         // 3. Screen lock / unlock
         let distNC = DistributedNotificationCenter.default()
         distributedObservers.append(
@@ -868,25 +878,22 @@ final class MenuBarHiderEngine: ObservableObject {
     }
 
     private func scheduleWakeRecovery() {
-        debounceSweepWorkItem?.cancel()
+        // App launches and event taps queue ordinary sweeps during wake. They must
+        // never cancel the forced transition needed for a recreated status item.
+        wakeRecoveryWorkItem?.cancel()
         let item = DispatchWorkItem { [weak self] in
             guard let self, !self.isScreenLocked else { return }
-            self.refreshState()
             if self.hideProtectionOverride {
-                if self.hasUniversalAccessWrite {
-                    self.hideAllDetectedOverrideLiveActivities()
-                }
-                if self.hasControlCenterAccess {
-                    // After wake/unlock macOS may recreate the fallback icon: perform a live flip.
-                    self.enforceControlCenterFallbackHidden(forceFlip: true)
-                }
+                self.applyProtectionOverrideSetting(forceFlip: true)
+            } else {
+                self.refreshState()
             }
             if self.hideNowPlaying && self.hasLiveActivitiesWrite && !self.nowPlayingHiddenInSystem {
                 self.applyNowPlayingSetting(forceRestartDaemon: true)
             }
             self.refreshState()
         }
-        debounceSweepWorkItem = item
+        wakeRecoveryWorkItem = item
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: item)
     }
 
