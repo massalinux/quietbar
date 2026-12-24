@@ -19,16 +19,10 @@ Click the eye icon in the top-right menu bar to toggle either indicator, grant t
 
 ## Download
 
-Download the latest pre-built universal release (Apple Silicon & Intel) from [**GitHub Releases**](https://github.com/massalinux/quietbar/releases/latest):
+Download the latest signed and Apple-notarized universal release (Apple Silicon & Intel) from [**GitHub Releases**](https://github.com/massalinux/quietbar/releases/latest):
 
-1. Open `QuietBar-1.0.0-universal.dmg` and drag **QuietBar.app** into **Applications**.
-2. Because the pre-built binary is **ad-hoc signed** (not notarized with Apple), clear the download quarantine flag once before launching:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/QuietBar.app
-```
-
-*(Alternatively, try opening QuietBar once and click **Open Anyway** in **System Settings → Privacy & Security**.)*
+1. Open the downloaded `.dmg` and drag **QuietBar.app** into **Applications**.
+2. Launch **QuietBar** — click the eye icon in the top-right menu bar to enable **Protection Override** and **Now Playing** hiding.
 
 ## Build from Source
 
