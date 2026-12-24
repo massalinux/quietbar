@@ -12,7 +12,10 @@
 "badge.hidden" = "Ausgeblendet";
 "badge.active" = "Aktiv";
 
-"permissions.header" = "Einmalige Freigaben (kein Festplattenvollzugriff)";
+"permissions.header" = "Einmalige Freigabe";
+"permissions.fullDiskAccess.detail" = "Aktiviere QuietBar unter Festplattenvollzugriff (1 Schalter), um Protection Override automatisch auszublenden.";
+"permissions.fullDiskAccess.button" = "Festplattenvollzugriff öffnen…";
+"permissions.scopedToggle" = "Oder nur 2 Dateien freigeben (kein Festplattenvollzugriff)";
 "permissions.universalAccess.title" = "Live Activity (Universal Access)";
 "permissions.controlCenter.title" = "Fallback-Symbol (Control Center)";
 "permissions.liveActivities.title" = "Now Playing (Live Activities)";
@@ -23,6 +26,8 @@
 "footer.restore.help" = "Beide Elemente auf macOS-Standard zurücksetzen";
 "footer.quit" = "Beenden";
 
+"status.fullDiskAccessOpened" = "Aktiviere QuietBar unter Festplattenvollzugriff – wird automatisch angewendet.";
+"status.permissionsGranted" = "Freigaben erteilt.";
 "status.universalAccessGranted" = "Freigabe für Live Activities erteilt.";
 "status.controlCenterGranted" = "Freigabe für Control Center erteilt.";
 "status.nowPlayingGranted" = "Freigabe für Now Playing erteilt.";
@@ -32,8 +37,10 @@
 "status.launchAtLoginFailedFormat" = "Start bei Anmeldung fehlgeschlagen: %@";
 "status.restoredDefaults" = "Ursprüngliche macOS-Einstellungen wiederhergestellt.";
 
+"panel.revealInFinder" = "Im Finder zeigen";
+"panel.revealedHint" = "Im Finder geöffnet: Ziehe das ausgewählte Objekt einfach in dieses Fenster.";
 "panel.copyPath" = "Pfad kopieren";
-"panel.copyHint" = "Tipp: Klicke auf „Pfad kopieren“, drücke dann ⇧⌘G, ⌘V und Eingabe.";
+"panel.copyHint" = "Tipp: „Im Finder zeigen“ klicken und hierher ziehen, oder „Pfad kopieren“ dann ⇧⌘G, ⌘V und Eingabe.";
 "panel.copiedHint" = "Pfad kopiert! Drücke ⇧⌘G, füge mit ⌘V ein und bestätige mit Eingabe.";
 "panel.prompt" = "Zugriff erlauben";
 "panel.validate.folderFormat" = "Wähle genau den Ordner „%@“ aus.";

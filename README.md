@@ -7,7 +7,7 @@ A tiny, native macOS menu bar app that clears away two distracting indicators ma
 
 ![Before and After macOS Menu Bar showing the elements QuietBar hides](docs/hidden-elements.png)
 
-QuietBar stays out of your way: it lives quietly in the top-right menu bar with no Dock icon, requires no System Integrity Protection changes, no Full Disk Access, and no `sudo`, and automatically speaks **English, Italian, Spanish, French, and German** based on your macOS language.
+QuietBar stays out of your way: it lives quietly in the top-right menu bar with no Dock icon, requires no System Integrity Protection changes and no `sudo`, and automatically speaks **English, Italian, Spanish, French, and German** based on your macOS language.
 
 ## Interface
 
@@ -52,11 +52,12 @@ Click the QuietBar icon in the top-right menu bar and select **Restore** to reve
 
 ## How it works
 
-QuietBar runs as a menu-bar-only accessory app (`LSUIElement = true`) using native macOS preferences and system hooks — no SIP changes, no Full Disk Access, and no `sudo`:
+QuietBar runs as a menu-bar-only accessory app (`LSUIElement = true`) using native macOS preferences and system hooks — no SIP changes and no `sudo`:
 
 - **Now Playing**: updates `AppAuthorizationRecords["com.apple.MediaRemoteUIService"]` in `com.apple.liveactivitiesd` and restarts `liveactivitiesd` (which `launchd` automatically relaunches). Works out of the box without extra permissions.
-- **Protection Override (Live Activity)**: calls `/usr/lib/libAccessibility.dylib` (`_AXAPIUsageSetLiveActivityHiddenForClient` on `com.apple.universalaccess.plist`) with scoped access to that single file via `NSOpenPanel`.
-- **Protection Override (fallback icon)**: sets `isAllowed = false` for `com.apple.accessibility.AXVisualSupportAgent` inside `trackedApplications` in `~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences/group.com.apple.controlcenter.plist` with scoped access to the Control Center `Preferences` folder.
+- **Protection Override (Live Activity)**: calls `/usr/lib/libAccessibility.dylib` (`_AXAPIUsageSetLiveActivityHiddenForClient` on `com.apple.universalaccess.plist`).
+- **Protection Override (fallback icon)**: sets `isAllowed = false` for `com.apple.accessibility.AXVisualSupportAgent` inside `trackedApplications` in `~/Library/Group Containers/group.com.apple.controlcenter/Library/Preferences/group.com.apple.controlcenter.plist`.
+- **Permissions**: for Protection Override, you can either grant **Full Disk Access** in one toggle (easiest, directly from the QuietBar popover) or use the optional **scoped 2-file access** via `NSOpenPanel` (no Full Disk Access required).
 - **Event-driven watchdog**: listens for new event taps, app launches, sleep/wake/unlock events, and changes to Control Center preferences to re-apply settings if macOS resets them.
 
 ## License

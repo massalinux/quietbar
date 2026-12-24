@@ -12,7 +12,10 @@
 "badge.hidden" = "Masqué";
 "badge.active" = "Actif";
 
-"permissions.header" = "Autorisations ponctuelles (sans accès complet au disque)";
+"permissions.header" = "Autorisation unique";
+"permissions.fullDiskAccess.detail" = "Activez QuietBar dans Accès complet au disque (1 bouton) pour masquer Protection Override automatiquement.";
+"permissions.fullDiskAccess.button" = "Ouvrir Accès complet au disque…";
+"permissions.scopedToggle" = "Ou autoriser uniquement les 2 fichiers (sans accès complet au disque)";
 "permissions.universalAccess.title" = "Live Activity (Universal Access)";
 "permissions.controlCenter.title" = "Icône de secours (Control Center)";
 "permissions.liveActivities.title" = "Now Playing (Live Activities)";
@@ -23,6 +26,8 @@
 "footer.restore.help" = "Rétablir les deux éléments aux réglages par défaut de macOS";
 "footer.quit" = "Quitter";
 
+"status.fullDiskAccessOpened" = "Activez QuietBar dans Accès complet au disque : cela s'appliquera automatiquement.";
+"status.permissionsGranted" = "Autorisations accordées.";
 "status.universalAccessGranted" = "Autorisation Live Activities accordée.";
 "status.controlCenterGranted" = "Autorisation Control Center accordée.";
 "status.nowPlayingGranted" = "Autorisation Now Playing accordée.";
@@ -32,8 +37,10 @@
 "status.launchAtLoginFailedFormat" = "Échec de l'ouverture à la connexion : %@";
 "status.restoredDefaults" = "Réglages d'origine de macOS restaurés.";
 
+"panel.revealInFinder" = "Afficher dans le Finder";
+"panel.revealedHint" = "Ouvert dans le Finder : glissez l'élément sélectionné dans cette fenêtre.";
 "panel.copyPath" = "Copier le chemin";
-"panel.copyHint" = "Astuce : cliquez sur « Copier le chemin », puis appuyez sur ⇧⌘G, ⌘V et Entrée.";
+"panel.copyHint" = "Astuce : cliquez sur « Afficher dans le Finder » et glissez-le ici, ou sur « Copier le chemin » puis ⇧⌘G, ⌘V et Entrée.";
 "panel.copiedHint" = "Chemin copié ! Appuyez sur ⇧⌘G, collez avec ⌘V et validez avec Entrée.";
 "panel.prompt" = "Autoriser l'accès";
 "panel.validate.folderFormat" = "Sélectionnez exactement le dossier « %@ ».";

@@ -129,7 +129,7 @@ struct QuietBarPopoverView: View {
                 )
             }
 
-            // Scoped Permissions (shown only when needed)
+            // Permissions (1-click Full Disk Access + optional scoped 2-file fallback)
             if needsAnyPermission {
                 Divider()
 
@@ -138,28 +138,62 @@ struct QuietBarPopoverView: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
 
-                    if engine.hideProtectionOverride && !engine.hasUniversalAccessWrite {
-                        PermissionRow(
-                            title: L10n.tr("permissions.universalAccess.title"),
-                            detail: "com.apple.universalaccess.plist",
-                            action: { runPermissionFlow { engine.grantUniversalAccess() } }
-                        )
-                    }
+                    VStack(alignment: .leading, spacing: 7) {
+                        Text(L10n.tr("permissions.fullDiskAccess.detail"))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
 
-                    if engine.hideProtectionOverride && !engine.hasControlCenterAccess {
-                        PermissionRow(
-                            title: L10n.tr("permissions.controlCenter.title"),
-                            detail: "group.com.apple.controlcenter/Preferences",
-                            action: { runPermissionFlow { engine.grantControlCenterAccess() } }
-                        )
+                        Button {
+                            runPermissionFlow { engine.openFullDiskAccessSettings() }
+                        } label: {
+                            HStack(spacing: 5) {
+                                Image(systemName: "gearshape")
+                                    .font(.system(size: 11, weight: .semibold))
+                                Text(L10n.tr("permissions.fullDiskAccess.button"))
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.small)
                     }
+                    .padding(9)
+                    .background(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(Color.primary.opacity(0.05))
+                    )
 
-                    if engine.hideNowPlaying && !engine.hasLiveActivitiesWrite {
-                        PermissionRow(
-                            title: L10n.tr("permissions.liveActivities.title"),
-                            detail: "com.apple.liveactivitiesd.plist",
-                            action: { runPermissionFlow { engine.grantLiveActivitiesAccess() } }
-                        )
+                    DisclosureGroup(isExpanded: $engine.showScopedPermissions) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            if engine.hideProtectionOverride && !engine.hasUniversalAccessWrite {
+                                PermissionRow(
+                                    title: L10n.tr("permissions.universalAccess.title"),
+                                    detail: "com.apple.universalaccess.plist",
+                                    action: { runPermissionFlow { engine.grantUniversalAccess() } }
+                                )
+                            }
+
+                            if engine.hideProtectionOverride && !engine.hasControlCenterAccess {
+                                PermissionRow(
+                                    title: L10n.tr("permissions.controlCenter.title"),
+                                    detail: "group.com.apple.controlcenter/Preferences",
+                                    action: { runPermissionFlow { engine.grantControlCenterAccess() } }
+                                )
+                            }
+
+                            if engine.hideNowPlaying && !engine.hasLiveActivitiesWrite {
+                                PermissionRow(
+                                    title: L10n.tr("permissions.liveActivities.title"),
+                                    detail: "com.apple.liveactivitiesd.plist",
+                                    action: { runPermissionFlow { engine.grantLiveActivitiesAccess() } }
+                                )
+                            }
+                        }
+                        .padding(.top, 6)
+                    } label: {
+                        Text(L10n.tr("permissions.scopedToggle"))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
                     }
                 }
             }

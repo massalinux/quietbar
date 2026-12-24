@@ -127,6 +127,7 @@ final class MenuBarHiderEngine: ObservableObject {
     }
 
     @Published var launchAtLogin: Bool = false
+    @Published var showScopedPermissions: Bool = false
     @Published private(set) var detectedOverrideClients: [OverrideClient] = []
     @Published private(set) var hasUniversalAccessWrite: Bool = false
     @Published private(set) var hasControlCenterAccess: Bool = false
@@ -146,6 +147,8 @@ final class MenuBarHiderEngine: ObservableObject {
     private var debounceSweepWorkItem: DispatchWorkItem?
     private var debounceControlCenterWorkItem: DispatchWorkItem?
     private var periodicTimer: DispatchSourceTimer?
+    private var permissionPollTimer: DispatchSourceTimer?
+    private var permissionPollTicksRemaining: Int = 0
     private var controlCenterVnodeSource: DispatchSourceFileSystemObject?
     private var controlCenterDirFD: Int32 = -1
     private var eventTapNotifyToken: Int32 = NOTIFY_TOKEN_INVALID
@@ -195,6 +198,7 @@ final class MenuBarHiderEngine: ObservableObject {
 
         periodicTimer?.cancel()
         periodicTimer = nil
+        stopPermissionPolling()
 
         controlCenterVnodeSource?.cancel()
         controlCenterVnodeSource = nil
@@ -222,6 +226,48 @@ final class MenuBarHiderEngine: ObservableObject {
     }
 
     // MARK: - User Actions
+
+    func openFullDiskAccessSettings() {
+        permissions.openFullDiskAccessSettings()
+        statusNote = L10n.tr("status.fullDiskAccessOpened")
+        startPermissionPolling()
+    }
+
+    private func startPermissionPolling() {
+        stopPermissionPolling()
+        permissionPollTicksRemaining = 80 // ~2 minutes at 1.5s interval
+        let timer = DispatchSource.makeTimerSource(queue: DispatchQueue.main)
+        timer.schedule(deadline: .now() + 1.5, repeating: 1.5, leeway: .milliseconds(250))
+        timer.setEventHandler { [weak self] in
+            guard let self else { return }
+            self.permissionPollTicksRemaining -= 1
+            let hadUA = self.hasUniversalAccessWrite
+            let hadCC = self.hasControlCenterAccess
+            self.refreshState()
+
+            let gainedNewAccess = (!hadUA && self.hasUniversalAccessWrite) || (!hadCC && self.hasControlCenterAccess)
+            if gainedNewAccess && self.hideProtectionOverride {
+                self.applyProtectionOverrideSetting(forceFlip: true)
+            }
+
+            let allSatisfied = (!self.hideProtectionOverride || (self.hasUniversalAccessWrite && self.hasControlCenterAccess))
+                && (!self.hideNowPlaying || self.hasLiveActivitiesWrite)
+            if allSatisfied {
+                self.statusNote = L10n.tr("status.permissionsGranted")
+                self.stopPermissionPolling()
+            } else if self.permissionPollTicksRemaining <= 0 {
+                self.stopPermissionPolling()
+            }
+        }
+        timer.resume()
+        permissionPollTimer = timer
+    }
+
+    private func stopPermissionPolling() {
+        permissionPollTimer?.cancel()
+        permissionPollTimer = nil
+        permissionPollTicksRemaining = 0
+    }
 
     func grantUniversalAccess() {
         switch permissions.requestUniversalAccessPermission() {

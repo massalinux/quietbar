@@ -12,7 +12,10 @@
 "badge.hidden" = "Nascosto";
 "badge.active" = "Attivo";
 
-"permissions.header" = "Permessi una tantum (no Full Disk Access)";
+"permissions.header" = "Permesso una tantum";
+"permissions.fullDiskAccess.detail" = "Abilita QuietBar in Accesso completo al disco (1 solo interruttore) per nascondere automaticamente Protection Override.";
+"permissions.fullDiskAccess.button" = "Apri Accesso completo al disco…";
+"permissions.scopedToggle" = "Oppure consenti solo i 2 file (senza Accesso completo al disco)";
 "permissions.universalAccess.title" = "Live Activity (Universal Access)";
 "permissions.controlCenter.title" = "Icona fallback (Control Center)";
 "permissions.liveActivities.title" = "Now Playing (Live Activities)";
@@ -23,6 +26,8 @@
 "footer.restore.help" = "Ripristina entrambi gli elementi ai valori predefiniti di macOS";
 "footer.quit" = "Esci";
 
+"status.fullDiskAccessOpened" = "Attiva QuietBar in Accesso completo al disco: si applicherà automaticamente.";
+"status.permissionsGranted" = "Permessi concessi.";
 "status.universalAccessGranted" = "Permesso Live Activities concesso.";
 "status.controlCenterGranted" = "Permesso Control Center concesso.";
 "status.nowPlayingGranted" = "Permesso Now Playing concesso.";
@@ -32,8 +37,10 @@
 "status.launchAtLoginFailedFormat" = "Avvio al login non riuscito: %@";
 "status.restoredDefaults" = "Impostazioni originali di macOS ripristinate.";
 
+"panel.revealInFinder" = "Mostra nel Finder";
+"panel.revealedHint" = "Aperto nel Finder: trascina l'elemento selezionato in questa finestra per sceglierlo.";
 "panel.copyPath" = "Copia percorso";
-"panel.copyHint" = "Suggerimento: clicca «Copia percorso», poi premi ⇧⌘G, ⌘V e Invio.";
+"panel.copyHint" = "Suggerimento: clicca «Mostra nel Finder» e trascinalo qui, oppure «Copia percorso» poi ⇧⌘G, ⌘V e Invio.";
 "panel.copiedHint" = "Percorso copiato! Premi ⇧⌘G, incolla con ⌘V e premi Invio.";
 "panel.prompt" = "Consenti accesso";
 "panel.validate.folderFormat" = "Seleziona esattamente la cartella «%@».";

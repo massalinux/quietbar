@@ -12,7 +12,10 @@
 "badge.hidden" = "Hidden";
 "badge.active" = "Active";
 
-"permissions.header" = "One-time permissions (no Full Disk Access)";
+"permissions.header" = "One-time permission";
+"permissions.fullDiskAccess.detail" = "Enable QuietBar in Full Disk Access (1 switch) to automatically hide Protection Override.";
+"permissions.fullDiskAccess.button" = "Open Full Disk Access…";
+"permissions.scopedToggle" = "Or grant access to 2 files only (no Full Disk Access)";
 "permissions.universalAccess.title" = "Live Activity (Universal Access)";
 "permissions.controlCenter.title" = "Fallback icon (Control Center)";
 "permissions.liveActivities.title" = "Now Playing (Live Activities)";
@@ -23,6 +26,8 @@
 "footer.restore.help" = "Restore both items to macOS defaults";
 "footer.quit" = "Quit";
 
+"status.fullDiskAccessOpened" = "Enable QuietBar in Full Disk Access — settings apply automatically.";
+"status.permissionsGranted" = "Permissions granted.";
 "status.universalAccessGranted" = "Live Activities permission granted.";
 "status.controlCenterGranted" = "Control Center permission granted.";
 "status.nowPlayingGranted" = "Now Playing permission granted.";
@@ -32,8 +37,10 @@
 "status.launchAtLoginFailedFormat" = "Launch at login failed: %@";
 "status.restoredDefaults" = "Original macOS settings restored.";
 
+"panel.revealInFinder" = "Reveal in Finder";
+"panel.revealedHint" = "Opened in Finder — drag the selected item into this dialog to select it.";
 "panel.copyPath" = "Copy Path";
-"panel.copyHint" = "Tip: click “Copy Path”, then press ⇧⌘G, ⌘V, and Return.";
+"panel.copyHint" = "Tip: click “Reveal in Finder” and drag it here, or click “Copy Path” then press ⇧⌘G, ⌘V, Return.";
 "panel.copiedHint" = "Path copied! Press ⇧⌘G, paste with ⌘V, and press Return.";
 "panel.prompt" = "Allow Access";
 "panel.validate.folderFormat" = "Select the exact folder “%@”.";

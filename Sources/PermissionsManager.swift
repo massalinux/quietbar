@@ -31,14 +31,18 @@ final class TargetPathPanelDelegate: NSObject, NSOpenSavePanelDelegate {
         pathField.lineBreakMode = .byTruncatingMiddle
         pathField.isSelectable = true
 
+        let revealButton = NSButton(title: L10n.tr("panel.revealInFinder"), target: self, action: #selector(revealInFinder(_:)))
+        revealButton.controlSize = .small
+        revealButton.setContentHuggingPriority(.required, for: .horizontal)
+
         let copyButton = NSButton(title: L10n.tr("panel.copyPath"), target: self, action: #selector(copyPath(_:)))
         copyButton.controlSize = .small
         copyButton.setContentHuggingPriority(.required, for: .horizontal)
 
-        let topRow = NSStackView(views: [pathField, copyButton])
+        let topRow = NSStackView(views: [pathField, revealButton, copyButton])
         topRow.orientation = .horizontal
         topRow.alignment = .centerY
-        topRow.spacing = 8
+        topRow.spacing = 6
 
         let hintLabel = NSTextField(labelWithString: L10n.tr("panel.copyHint"))
         hintLabel.font = NSFont.systemFont(ofSize: 11)
@@ -64,6 +68,13 @@ final class TargetPathPanelDelegate: NSObject, NSOpenSavePanelDelegate {
         wrapper.layoutSubtreeIfNeeded()
         wrapper.frame.size = wrapper.fittingSize
         return wrapper
+    }
+
+    @objc func revealInFinder(_ sender: Any?) {
+        let targetURL = URL(fileURLWithPath: allowedPath)
+        NSWorkspace.shared.activateFileViewerSelecting([targetURL])
+        statusLabel?.stringValue = L10n.tr("panel.revealedHint")
+        statusLabel?.textColor = .controlAccentColor
     }
 
     @objc func copyPath(_ sender: Any?) {
@@ -187,6 +198,12 @@ final class PermissionsManager {
         qb_sandbox_can_write(Self.liveActivitiesPlistURL.path)
     }
 
+    func openFullDiskAccessSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
     @discardableResult
     func requestUniversalAccessPermission() -> PermissionRequestResult {
         restoreStoredBookmarks()
@@ -226,14 +243,19 @@ final class PermissionsManager {
         restoreStoredBookmarks()
         if canAccessControlCenter() { return .granted }
 
-        // Probe first: macOS triggers its native 1-click App Data prompt for Group Containers.
-        let probePath = Self.controlCenterPrefsDirURL.path
+        // Probe first: reading inside the Group Container triggers macOS's native 1-click App Data prompt.
         NSApp.activate(ignoringOtherApps: true)
-        let fd = open(probePath, O_RDONLY)
-        if fd >= 0 {
-            close(fd)
-            if canAccessControlCenter() { return .granted }
+        _ = try? FileManager.default.contentsOfDirectory(atPath: Self.controlCenterPrefsDirURL.path)
+        let fdPlist = open(Self.controlCenterPlistURL.path, O_RDONLY)
+        if fdPlist >= 0 {
+            close(fdPlist)
+        } else {
+            let fdDir = open(Self.controlCenterPrefsDirURL.path, O_RDONLY)
+            if fdDir >= 0 {
+                close(fdDir)
+            }
         }
+        if canAccessControlCenter() { return .granted }
 
         let targetDir = Self.controlCenterPrefsDirURL
         let delegate = TargetPathPanelDelegate(allowedPath: targetDir.path, expectsDirectory: true)
